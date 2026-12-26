@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>Pixel Cloud</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#68748a;--line:#e6eaf1;--blue:#4169e1;--blue2:#edf2ff;--green:#16845b;--red:#c84c58;--shadow:0 8px 28px rgba(25,42,75,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input{font:inherit}.app{max-width:1180px;margin:auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#5579f1,#3453bd);display:grid;place-items:center;color:white;font-size:21px;font-weight:800;box-shadow:0 6px 16px #4169e133}
+.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand p{margin:0;color:var(--muted);font-size:12px}
+.user{font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px}
+h2{font-size:23px;letter-spacing:-.7px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.card h3{margin:0;font-size:16px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:650;background:#f0f2f6;color:#657086}.dot{width:7px;height:7px;border-radius:50%;background:#9aa4b5}.status.on{background:#e8f7f0;color:var(--green)}.status.on .dot{background:#1aa36d}.status.warn{background:#fff5e6;color:#9a6515}
+.phonearea{display:grid;grid-template-columns: minmax(180px, .8fr) 1fr;gap:22px;align-items:center}
+.phone{width:190px;max-width:100%;margin:auto;background:#172033;border-radius:27px;padding:8px;box-shadow:0 12px 30px #17203325}
+.screen{height:315px;border-radius:20px;background:linear-gradient(160deg,#f8fbff,#e9efff);padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.screen .android{font-size:38px;margin-bottom:10px}.screen strong{font-size:14px}.screen small{color:#75819a;margin-top:4px}
+.phoneinfo h4{margin:0 0 5px;font-size:15px}.phoneinfo p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:650;cursor:pointer;transition:.15s}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue);color:white}.primary:hover{background:#3456c4}.secondary{background:var(--blue2);color:#3555bd}.ghost{background:#f1f3f7;color:#465168}.danger{background:#fff0f1;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{padding:13px;border:1px solid var(--line);border-radius:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:17px;display:block;margin-top:3px}
+.side{display:grid;gap:18px;align-content:start}.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.metric:last-child{border:0}.metric span{color:var(--muted)}
+.notice{font-size:12px;color:#7c6229;background:#fff8e9;border:1px solid #f3e4bf;padding:12px;border-radius:12px;margin-top:16px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{text-align:left;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;cursor:pointer;color:var(--ink)}.quick button:hover{border-color:#aebdf5;background:#fbfcff}.quick b{display:block;font-size:13px}.quick small{color:var(--muted)}
+.log{height:148px;overflow:auto;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:10px;font:12px/1.8 ui-monospace,SFMono-Regular,monospace;color:#59657b}.log div{border-bottom:1px dashed #e6eaf1;padding:2px 0}.log time{color:#9aa4b5;margin-right:8px}
+footer{color:#8791a4;text-align:center;font-size:11px;padding:25px 0 8px}
+@media(max-width:780px){.app{padding:17px}.grid{grid-template-columns:1fr}.phonearea{grid-template-columns:1fr}.phone{width:170px}.screen{height:270px}.user{display:none}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.actions .btn{flex:1}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">P</div><div><h1>Pixel Cloud</h1><p>Seu ambiente de jogo remoto</p></div></div>
+ <div class="user">Painel pessoal · Protótipo</div>
+</header>
+<main>
+ <h2>Painel de controle</h2><p class="sub">Gerencie seu dispositivo virtual em um só lugar.</p>
+ <div class="grid">
+  <section class="card">
+   <div class="cardhead"><h3>Meu celular virtual</h3><span id="status" class="status"><i class="dot"></i><span id="statusText">Desligado</span></span></div>
+   <div class="phonearea">
+    <div class="phone"><div class="screen"><div class="android">▣</div><strong id="screenTitle">Android virtual</strong><small id="screenDesc">Aguardando inicialização</small></div></div>
+    <div class="phoneinfo">
+     <h4>Dispositivo Android</h4><p id="deviceDesc">O ambiente ainda não foi conectado a um servidor.</p>
+     <div class="actions">
+      <button class="btn primary" id="start">Ligar dispositivo</button>
+      <button class="btn danger" id="stop" disabled>Desligar</button>
+      <button class="btn secondary" id="reboot" disabled>Reiniciar</button>
+     </div>
+    </div>
+   </div>
+   <div class="stats">
+    <div class="stat"><span>Tempo ativo</span><strong id="uptime">00:00:00</strong></div>
+    <div class="stat"><span>Estado do jogo</span><strong id="gameState">Não iniciado</strong></div>
+    <div class="stat"><span>Conexão</span><strong id="connection">Offline</strong></div>
+   </div>
+   <div class="notice"><b>Modo demonstração:</b> estes controles simulam o painel. Ainda não existe um servidor Android conectado, portanto ligar aqui não inicia o Roblox nem realiza farm.</div>
+  </section>
+  <aside class="side">
+   <section class="card">
+    <div class="cardhead"><h3>Recursos do servidor</h3><span class="status warn">Não conectado</span></div>
+    <div class="metric"><span>Provedor</span><b>A configurar</b></div>
+    <div class="metric"><span>Região</span><b>Não definida</b></div>
+    <div class="metric"><span>CPU / memória</span><b>Indisponível</b></div>
+    <div class="metric"><span>Execução contínua</span><b>Não confirmada</b></div>
+   </section>
+   <section class="card">
+    <div class="cardhead"><h3>Ações rápidas</h3></div>
+    <div class="quick">
+     <button id="openGame"><b>🎮 Abrir Roblox</b><small>Preparar acesso ao jogo</small></button>
+     <button id="connect"><b>↗ Acesso remoto</b><small>Conexão ainda pendente</small></button>
+     <button id="refresh"><b>⟳ Atualizar status</b><small>Verificar painel local</small></button>
+     <button id="settings"><b>⚙ Configurações</b><small>Ver dados do projeto</small></button>
+    </div>
+   </section>
+  </aside>
+  <section class="card" style="grid-column:1/-1">
+   <div class="cardhead"><h3>Atividade recente</h3><button class="btn ghost" id="clearLog">Limpar</button></div>
+   <div class="log" id="log" aria-live="polite"><div><time>--:--:--</time> Pixel Cloud iniciado em modo demonstração.</div></div>
+  </section>
+ </div>
+</main>
+<footer>Pixel Cloud · Protótipo de interface · Nenhuma conexão com servidor foi configurada.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let running=false, startedAt=null, timer=null, elapsed=0;
+function stamp(){return new Date().toLocaleTimeString('pt-BR')}
+function log(msg){const row=document.createElement('div');const t=document.createElement('time');t.textContent=stamp();row.append(t,document.createTextNode(' '+msg));$('log').prepend(row)}
+function format(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map(n=>String(n).padStart(2,'0')).join(':')}
+function update(){ $('status').className='status'+(running?' on':'');$('statusText').textContent=running?'Ligado (simulado)':'Desligado';$('screenTitle').textContent=running?'Dispositivo iniciado':'Android virtual';$('screenDesc').textContent=running?'Servidor não conectado · demonstração':'Aguardando inicialização';$('deviceDesc').textContent=running?'O painel está simulando um dispositivo ligado. Nenhuma instância Android real está em execução.':'O ambiente ainda não foi conectado a um servidor.';$('start').disabled=running;$('stop').disabled=!running;$('reboot').disabled=!running;$('connection').textContent='Offline';$('gameState').textContent='Não iniciado';$('uptime').textContent=format(elapsed)}
+function start(){if(running)return;running=true;startedAt=Date.now();log('Comando de ligar recebido. Estado demonstrativo ativado; servidor real não conectado.');timer=setInterval(()=>{elapsed=Math.floor((Date.now()-startedAt)/1000);$('uptime').textContent=format(elapsed)},1000);update()}
+function stop(){if(!running)return;running=false;clearInterval(timer);elapsed=0;log('Dispositivo demonstrativo desligado.');update()}
+$('start').onclick=start;$('stop').onclick=stop;$('reboot').onclick=()=>{if(!running)return;log('Reinicialização demonstrativa solicitada.');elapsed=0;startedAt=Date.now();update()};
+$('openGame').onclick=()=>log('Roblox ainda não pode ser iniciado: falta conectar um Android remoto compatível.');
+$('connect').onclick=()=>log('Acesso remoto indisponível até configurar e proteger o servidor.');
+$('refresh').onclick=()=>{update();log('Status local atualizado. Servidor: não conectado.')};
+$('settings').onclick=()=>log('Configuração necessária: provedor, instância compatível, Android remoto e credenciais seguras.');
+$('clearLog').onclick=()=>{$('log').innerHTML='';log('Histórico limpo.')};
+update();
+</script>
+</body>
+</html>
